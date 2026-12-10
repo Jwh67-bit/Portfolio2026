@@ -11,6 +11,7 @@ class UInputComponent;
 class USkeletalMeshComponent;
 class UCameraComponent;
 class UInputAction;
+class UPhysicsHandleComponent;
 struct FInputActionValue;
 
 DECLARE_LOG_CATEGORY_EXTERN(LogTemplateCharacter, Log, All);
@@ -31,8 +32,22 @@ class Aport20260510Character : public ACharacter
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Components", meta = (AllowPrivateAccess = "true"))
 	UCameraComponent* FirstPersonCameraComponent;
 
-protected:
+	// P6 - Physics object interaction
+	UPROPERTY(VisibleAnywhere, Category = "Physics")
+	UPhysicsHandleComponent* PhysicsHandle;
 
+	UPROPERTY(EditAnywhere, Category = "Physics")
+	float GrabDistance = 500.0f;
+
+	UPROPERTY(EditAnywhere, Category = "Physics")
+	float HoldDistance = 200.0f;
+
+	void ToggleGrab();
+protected:
+	void ThrowObject();
+
+	UPROPERTY(EditAnywhere, Category = "P6")
+	float ThrowStrength = 1500.0f;
 	/** Jump Input Action */
 	UPROPERTY(EditAnywhere, Category ="Input")
 	UInputAction* JumpAction;
@@ -51,7 +66,7 @@ protected:
 	
 public:
 	Aport20260510Character();
-
+	virtual void Tick(float DeltaTime) override;
 protected:
 
 	/** Called from Input Actions for movement input */
